@@ -103,4 +103,19 @@ FROM students s
 JOIN marks m
     ON s.student_id = m.student_id
 GROUP BY s.student_id, s.name
-ORDER BY total_marks DESC;
+ORDER BY s.student_id ASC;
+
+--THIS query will give the total marks obtained by each student across all subjects.
+
+SELECT
+    s.student_id,
+    s.name,
+    SUM(marks_obtained) as total_marks,
+    (SUM(m.marks_obtained) / 500) * 100 AS percentage
+FROM students s
+JOIN marks m
+on s.student_id = m.student_id
+GROUP BY s.student_id,s.name
+ORDER BY s.student_id ASC;    
+    
+--THIS QUERY WILL GIVE THE PERCENTAGE OF EACH STUDENT ACROSS ALL SUBJECTS.
