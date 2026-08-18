@@ -93,3 +93,14 @@ JOIN students s
 JOIN subjects sub
     ON m.subject_id = sub.subject_id
 ORDER BY s.student_id, sub.subject_id;
+-- This will tell total marks obtained by each student in each subject.
+
+SELECT
+    s.student_id,
+    s.name,
+    SUM(m.marks_obtained) AS total_marks
+FROM students s
+JOIN marks m
+    ON s.student_id = m.student_id
+GROUP BY s.student_id, s.name
+ORDER BY total_marks DESC;
