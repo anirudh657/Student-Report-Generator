@@ -102,8 +102,8 @@ SELECT
 FROM students s
 JOIN marks m
     ON s.student_id = m.student_id
-GROUP BY s.student_id, s.name
-ORDER BY s.student_id ASC;
+GROUP BY s.student_id, s.name -- groups all mark rows per student so SUM() aggregates correctly (must include every non-aggregated selected column)
+ORDER BY s.student_id ASC; -- sorts the final results by student_id in ascending order
 
 --THIS query will give the total marks obtained by each student across all subjects.
 
