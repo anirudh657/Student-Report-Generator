@@ -119,3 +119,24 @@ GROUP BY s.student_id,s.name
 ORDER BY s.student_id ASC;    
     
 --THIS QUERY WILL GIVE THE PERCENTAGE OF EACH STUDENT ACROSS ALL SUBJECTS.
+
+SELECT
+s.student_id,
+s.name,
+SUM(m.marks_obtained) AS total_marks,
+SUM((m.marks_obtained) / 500) * 100 AS PERCENTAGE,
+CASE
+   WHEN MIN(m.marks_obtained) < 40 THEN 'FAIL'
+   ELSE'PASS'
+END AS RESULT   
+FROM students s
+JOIN marks m
+ON s.student_id= m.student_id
+GROUP by s.student_id , s.name
+ORDER BY s.student_id ASC ;
+-- this query will give the result of each student across all subjects. If any subject marks are less than 40 then the student will be considered as FAIL otherwise PASS.
+
+
+
+
+
