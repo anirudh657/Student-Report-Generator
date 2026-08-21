@@ -7,7 +7,7 @@ GPA, subject toppers, and rank.
 ## Files
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | [schema.sql](schema.sql) | Creates the `student_report` database and the `students`, `subjects`, and `marks` tables |
 | [seed.sql](seed.sql) | Inserts sample subjects, students, and marks data |
 | [queries.sql](queries.sql) | Report queries: totals, percentage, pass/fail, GPA, subject toppers, ranking, single-student marksheet |
@@ -16,7 +16,8 @@ GPA, subject toppers, and rank.
 
 - **students** — `student_id`, `name`, `email`, `date_of_birth`, `department`, `semester`
 - **subjects** — `subject_id`, `subject_name`, `max_marks`, `pass_marks`
-- **marks** — `mark_id`, `student_id` (FK), `subject_id` (FK), `marks_obtained` — one row per student per subject
+- **marks** — `mark_id`, `student_id` (FK), `subject_id` (FK), `marks_obtained`
+  (one row per student per subject)
 
 ## Usage
 
